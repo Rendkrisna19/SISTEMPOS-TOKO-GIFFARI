@@ -5,7 +5,6 @@
         
         /* Logika Print dinamis (Laporan Kertas vs Struk Thermal) */
         @media print {
-            /* Sembunyikan elemen UI yang tidak perlu dicetak */
             .no-print, header, aside, form, button, .summary-cards { display: none !important; }
             
             /* Jika sedang mencetak struk thermal */
@@ -24,40 +23,10 @@
         }
         
         .dashed-line { border-bottom: 1px dashed #000; margin: 5px 0; }
+        nav[role="navigation"] a, nav[role="navigation"] span { border-radius: 0 !important; }
     </style>
 
-    <div x-data="{ 
-        isDetailOpen: false, 
-        detailData: null,
-        setting: @json($setting ?? ['nama_toko' => 'POS SYSTEM']),
-        
-        openDetail(item) {
-            this.detailData = item;
-            this.isDetailOpen = true;
-        },
-
-        cetakStruk(item) {
-            this.detailData = item;
-            // Tambahkan class khusus ke body agar CSS print tahu kita mau cetak struk, bukan halaman
-            document.body.classList.add('printing-receipt');
-            
-            // Beri jeda sedikit agar Alpine sempat merender data ke dalam div #print-receipt
-            setTimeout(() => {
-                window.print();
-                // Hapus class setelah dialog print ditutup
-                setTimeout(() => { document.body.classList.remove('printing-receipt'); }, 500);
-            }, 200);
-        },
-        
-        formatRupiah(angka) {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
-        },
-
-        formatDate(dateString) {
-            const date = new Date(dateString);
-            return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-        }
-    }">
+    <div x-data="laporanApp()">
 
         <div class="mb-6 pb-2 border-b-2 border-slate-200 dark:border-slate-700 flex justify-between items-end no-print">
             <div>
@@ -70,10 +39,9 @@
                     <i class="fa-solid fa-print mr-2"></i> Cetak Laporan
                 </button>
                 
-                <button onclick="const url = new URL(window.location.href); url.searchParams.set('export', 'excel'); window.location.href = url.toString();" 
-                        class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-medium transition-colors border border-emerald-700 flex items-center shadow-sm">
-                    <i class="fa-solid fa-file-excel mr-2"></i> Export Excel
-                </button>
+                <a href="{{ route('laporan.export', request()->query()) }}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-medium transition-colors border border-emerald-700 flex items-center shadow-sm">
+    <i class="fa-solid fa-file-excel mr-2"></i> Export Excel
+</a>
             </div>
         </div>
 
@@ -354,5 +322,43 @@
 
     </div>
 
-    <style> nav[role="navigation"] a, nav[role="navigation"] span { border-radius: 0 !important; } </style>
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('laporanApp', () => ({
+                isDetailOpen: false, 
+                detailData: null,
+                setting: @json($setting ?? ['nama_toko' => 'POS SYSTEM']),
+                
+                openDetail(item) {
+                    this.detailData = item;
+                    this.isDetailOpen = true;
+                },
+
+                cetakStruk(item) {
+                    this.detailData = item;
+                    // Tambahkan class agar print menargetkan area struk saja
+                    document.body.classList.add('printing-receipt');
+                    
+                    // Gunakan nextTick agar DOM selesai update data sebelum dialog print muncul
+                    this.$nextTick(() => {
+                        setTimeout(() => {
+                            window.print();
+                            setTimeout(() => { document.body.classList.remove('printing-receipt'); }, 500);
+                        }, 300);
+                    });
+                },
+                
+                formatRupiah(angka) {
+                    if(!angka) return 'Rp 0';
+                    return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+                },
+
+                formatDate(dateString) {
+                    if(!dateString) return '';
+                    const date = new Date(dateString);
+                    return date.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                }
+            }));
+        });
+    </script>
 </x-app-layout>

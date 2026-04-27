@@ -40,6 +40,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('/admin/user', UserController::class)->except(['create', 'show', 'edit']);
     Route::get('/admin/setting', [SettingController::class, 'index'])->name('setting.index');
     Route::post('/admin/setting', [SettingController::class, 'update'])->name('setting.update');
+    Route::get('/admin/laporan/export', [LaporanController::class, 'exportExcel'])->name('laporan.export');
 
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
