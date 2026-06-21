@@ -35,13 +35,9 @@
             </div>
             
             <div class="flex space-x-2">
-                <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 text-sm font-medium transition-colors border border-slate-900 flex items-center shadow-sm">
-                    <i class="fa-solid fa-print mr-2"></i> Cetak Laporan
-                </button>
-                
                 <a href="{{ route('laporan.export', request()->query()) }}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 text-sm font-medium transition-colors border border-emerald-700 flex items-center shadow-sm">
-    <i class="fa-solid fa-file-excel mr-2"></i> Export Excel
-</a>
+                    <i class="fa-solid fa-file-excel mr-2"></i> Export Excel
+                </a>
             </div>
         </div>
 
@@ -165,7 +161,7 @@
                             <th class="px-4 py-3 font-bold">Waktu Transaksi</th>
                             <th class="px-4 py-3 font-bold">No. Invoice</th>
                             <th class="px-4 py-3 font-bold">Kasir</th>
-                            <th class="px-4 py-3 font-bold text-center">Item Dibeli</th>
+                            <th class="px-4 py-3 font-bold text-center">Item Terjual</th>
                             <th class="px-4 py-3 font-bold text-right">Total Nominal</th>
                             <th class="px-4 py-3 font-bold text-center w-40 no-print">Aksi Cetak</th>
                         </tr>
@@ -327,7 +323,7 @@
             Alpine.data('laporanApp', () => ({
                 isDetailOpen: false, 
                 detailData: null,
-                setting: @json($setting ?? ['nama_toko' => 'POS SYSTEM']),
+                setting: @json($setting ?? ['nama_toko' => 'GIFFARI POS']),
                 
                 openDetail(item) {
                     this.detailData = item;

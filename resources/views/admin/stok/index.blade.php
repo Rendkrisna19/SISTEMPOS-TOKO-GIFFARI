@@ -6,9 +6,6 @@
                 <h2 class="text-2xl font-semibold text-slate-800 dark:text-white uppercase tracking-tight">Manajemen Stok</h2>
                 <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Lacak alur masuk dan keluar barang secara real-time.</p>
             </div>
-            <button @click="isModalOpen = true" class="bg-pos-header hover:bg-pos-active text-white px-4 py-2 text-sm font-medium transition-colors border border-pos-header flex items-center shadow-sm">
-                <i class="fa-solid fa-right-left mr-2"></i> Update Stok Manual
-            </button>
         </div>
 
         <div class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 shadow-sm overflow-hidden flex flex-col mb-10">

@@ -43,7 +43,7 @@ class LaporanExport implements FromQuery, WithHeadings, WithMapping
             $row->invoice,
             strtoupper($row->user->name),
             $row->details->sum('qty'),
-            $row->total_harga
+            'Rp ' . number_format($row->total_harga, 0, ',', '.')
         ];
     }
 }

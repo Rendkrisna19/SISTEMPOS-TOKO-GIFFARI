@@ -17,12 +17,14 @@
             <span x-show="sidebarExpanded" x-transition.opacity.duration.300ms class="ml-3 font-medium text-sm">Dashboard</span>
         </a>
 
+        @if(auth()->user()->role === 'kasir')
         <a href="{{ route('kasir.index') }}" 
            class="flex items-center px-4 py-3 whitespace-nowrap overflow-hidden transition-colors border-l-4 {{ request()->routeIs('kasir.*') ? 'bg-pos-active border-white text-white' : 'border-transparent text-blue-100 hover:bg-pos-active hover:text-white hover:border-blue-300' }}" 
            title="Transaksi Kasir">
             <i class="fa-solid fa-cart-shopping w-6 text-center text-lg"></i>
             <span x-show="sidebarExpanded" x-transition.opacity.duration.300ms class="ml-3 font-medium text-sm">Transaksi Kasir</span>
         </a>
+        @endif
 
         @if(auth()->user()->role === 'admin')
             <div class="px-4 py-2 mt-4 mb-1 border-b border-blue-400/30" x-show="sidebarExpanded">
